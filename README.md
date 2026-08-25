@@ -4,6 +4,8 @@ Secure full-stack portal for centralized material distribution, authentication, 
 
 *Production Application · Full-Stack · Secure Integrations · Portfolio Edition · End-to-End Development*
 
+[![CI](https://github.com/wialmeida/secure-materials-portal/actions/workflows/ci.yml/badge.svg)](https://github.com/wialmeida/secure-materials-portal/actions/workflows/ci.yml)
+
 ## Overview
 
 Secure Materials Portal is a web application that centralizes access to a company's brand and product materials — presentations, institutional documents and "current template" files — behind authentication and role-based access control. Instead of materials scattered across shared drives, email threads and outdated links, the portal gives every authorized user a single, predictable place to browse and download the correct, current version of each file.
@@ -312,3 +314,4 @@ Full-Stack Software Developer
 
 Portfolio: https://meu-porfolio.vercel.app/
 GitHub: https://github.com/wialmeida
+Repository: https://github.com/wialmeida/secure-materials-portal
