@@ -1,0 +1,50 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum Brand {
+  QUALITIN
+  QUATTRUS
+  QPLUS
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(USER)
+  createdAt    DateTime @default(now())
+}
+
+model Category {
+  id                         String  @id @default(cuid())
+  brand                      Brand
+  slug                       String
+  name                       String
+  driveApresentacoesFolderId String?
+  driveModeloFileId          String?
+  driveModeloFileName        String?
+
+  @@unique([brand, slug])
+}
+
+model SsoJti {
+  jti       String   @id
+  expiresAt DateTime
+}

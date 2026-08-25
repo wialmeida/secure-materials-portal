@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Tokens importados do "Quattrus Design System" (claude.ai/design,
+   projeto c4aa9660-4092-4652-a9af-b8819662a6c6) — mundo petróleo
+   escuro + acento ciano, aplicado como sistema visual do produto.
+   O navy da Qualitin/Q+ é o valor real amostrado das próprias logos,
+   não o navy genérico do design system importado.
+   ============================================================ */
+:root {
+  /* ---- Neutrals ---- */
+  --white: #ffffff;
+  --gray-50: #f4f4f6;
+  --gray-100: #eceef0;
+  --gray-200: #dce0e4;
+  --gray-300: #c2c9cf;
+  --gray-400: #9aa4ac;
+  --gray-500: #6b767e;
+  --gray-600: #4a555d;
+  --gray-900: #1a2226;
+
+  /* ---- Ink: slate-navy (headings/body on light) ---- */
+  --navy-900: #14303f;
+  --navy-700: #1c3a4d;
+  --navy-500: #355064;
+
+  /* ---- Acento único do produto: ciano ---- */
+  --cyan-300: #7ce3e8;
+  --cyan-400: #57cdd5;
+  --cyan-500: #34b5bc;
+  --cyan-600: #259aa1;
+  --cyan-700: #1b7a80;
+
+  /* ---- Petróleo/teal (mundo escuro da Quattrus) ---- */
+  --teal-950: #081413;
+  --teal-900: #0c1f1d;
+  --teal-800: #13302e;
+  --teal-700: #1b4845;
+  --teal-600: #225850;
+  --teal-500: #2c726b;
+
+  /* ---- Status ---- */
+  --status-positive: #2fb57e;
+  --status-warning: #e8a33d;
+  --status-negative: #e0573f;
+  --status-info: #3d86c6;
+
+  /* ---- Base do app ---- */
+  --background: var(--gray-50);
+  --foreground: var(--navy-700);
+  --surface: var(--white);
+  --muted: var(--gray-100);
+  --muted-foreground: var(--gray-500);
+  --border: var(--gray-200);
+  --border-strong: var(--gray-300);
+
+  /* Qualitin: dourado/bronze real, amostrado da logo atualizada */
+  --brand-gold: #b9934c;
+  --brand-gold-foreground: #ffffff;
+  --brand-gold-soft: rgba(185, 147, 76, 0.12);
+
+  /* Q+: navy real, amostrado da logo atualizada */
+  --brand-navy: #122148;
+  --brand-navy-foreground: #ffffff;
+  --brand-navy-soft: #eef0fb;
+
+  /* Quattrus: petróleo + ciano do design system importado */
+  --brand-teal: var(--teal-600);
+  --brand-teal-foreground: #ffffff;
+  --brand-teal-soft: rgba(34, 88, 80, 0.1);
+  --brand-cyan: var(--cyan-400);
+  --brand-cyan-soft: rgba(87, 205, 213, 0.14);
+
+  --destructive: var(--status-negative);
+  --destructive-soft: rgba(224, 87, 63, 0.14);
+  --success: var(--status-positive);
+  --success-soft: rgba(47, 181, 126, 0.14);
+  --info: var(--cyan-700);
+  --info-soft: var(--brand-cyan-soft);
+
+  /* ---- Raios ---- */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-card: 14px;
+  --radius-lg: 20px;
+
+  /* ---- Sombras (frias, tingidas de navy) ---- */
+  --shadow-card: 0 2px 8px rgba(20, 48, 63, 0.08);
+  --shadow-card-hover: 0 18px 48px rgba(20, 48, 63, 0.14);
+  --shadow-glow: 0 0 0 1px rgba(87, 205, 213, 0.3), 0 8px 32px rgba(52, 181, 188, 0.28);
+  --shadow-cta: 0 10px 28px rgba(52, 181, 188, 0.4);
+
+  /* ---- Gradientes de marca ---- */
+  --gradient-hero: radial-gradient(120% 120% at 75% 38%, #225850 0%, #143734 38%, #0c1f1d 72%, #081413 100%);
+  --gradient-panel: linear-gradient(160deg, #173b38 0%, #0e2826 100%);
+  --gradient-cta: linear-gradient(180deg, #7ce3e8 0%, #57cdd5 46%, #34b5bc 100%);
+
+  /* ---- Movimento ---- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-gold-foreground: var(--brand-gold-foreground);
+  --color-brand-gold-soft: var(--brand-gold-soft);
+
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-navy-foreground: var(--brand-navy-foreground);
+  --color-brand-navy-soft: var(--brand-navy-soft);
+
+  --color-brand-teal: var(--brand-teal);
+  --color-brand-teal-foreground: var(--brand-teal-foreground);
+  --color-brand-teal-soft: var(--brand-teal-soft);
+  --color-brand-cyan: var(--brand-cyan);
+  --color-brand-cyan-soft: var(--brand-cyan-soft);
+
+  --color-teal-900: var(--teal-900);
+  --color-teal-950: var(--teal-950);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-heading);
+  --font-mono: var(--font-data-mono);
+
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius-card: var(--radius-card);
+  --radius-lg: var(--radius-lg);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-card-hover: var(--shadow-card-hover);
+  --shadow-glow: var(--shadow-glow);
+  --shadow-cta: var(--shadow-cta);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* ============================================================
+   Utilitários de marca que não mapeiam para classes Tailwind
+   simples (gradiente, vidro fosco) — mesma abordagem do design
+   system importado, que também usa custom properties diretas.
+   ============================================================ */
+.btn-cta {
+  background: var(--gradient-cta);
+  color: #fff;
+  box-shadow: var(--shadow-cta);
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+.btn-cta:hover {
+  box-shadow: var(--shadow-glow);
+}
+.btn-cta:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.surface-hero {
+  background: var(--gradient-hero);
+}
+
+.card-glass {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* ---- Carrossel de logos (tela de login) ---- */
+@keyframes logo-fade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  4%,
+  29% {
+    opacity: 1;
+  }
+  33% {
+    opacity: 0;
+  }
+}
+
+@keyframes logo-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.brand-logo-item {
+  animation:
+    logo-fade 6.6s ease-in-out infinite,
+    logo-float 5s ease-in-out infinite;
+}
+
+* {
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Sem movimento: mostra só a primeira logo, parada, em vez de piscar e sumir */
+  .brand-logo-item {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+  .brand-logo-item:first-child {
+    opacity: 1 !important;
+  }
+}
